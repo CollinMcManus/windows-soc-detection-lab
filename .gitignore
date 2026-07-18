@@ -1,0 +1,20 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Archives and exports
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Never commit secrets or private keys
+secrets/
+*.key
+*.pem
+*.pfx
+*.env

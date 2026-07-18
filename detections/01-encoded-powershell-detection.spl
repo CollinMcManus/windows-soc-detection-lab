@@ -1,0 +1,11 @@
+index=windows
+source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+EventCode=1
+(Image="*\\powershell.exe" OR Image="*\\pwsh.exe")
+(CommandLine="*-EncodedCommand *" OR CommandLine="*-enc *")
+| eval DetectionReason=case(
+    like(lower(CommandLine),"%-encodedcommand %"),"PowerShell -EncodedCommand",
+    like(lower(CommandLine),"%-enc %"),"PowerShell -enc"
+  )
+| table _time host User EventCode Image ParentImage CommandLine ProcessId ParentProcessId ProcessGuid DetectionReason
+| sort 0 - _time
